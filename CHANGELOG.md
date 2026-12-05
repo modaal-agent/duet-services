@@ -1,5 +1,33 @@
 # Changelog
 
+## [0.12.1] — 2026-12-05
+
+The Duet framework pin moves to `0.7.1` on both halves. No API changes, no
+behavior changes and no byte-format changes in any product here.
+
+### Changed — the framework pin moves to `0.7.1`
+
+`exact: "0.7.1"` in `Package.swift` and `duet = "0.7.1"` in the Kotlin
+catalog, kept in step as one commit. Duet `0.7.1` changes one file,
+`DuetTesting`'s `WorkerTester`, whose `finish()` waits until the worker's
+`run()` returns, bounded by time. Nothing here uses `WorkerTester`, and every
+product compiled against the new framework unchanged; this cut carries no
+source edit.
+
+SwiftPM version-solves an app tree and its packages together, so a consumer
+taking `0.12.1` moves its own Duet pin to `0.7.1` in the same change, and a
+consumer moving to Duet `0.7.1` takes `0.12.1` here.
+
+### Changed — the generated mock fingerprint re-records `WorkerTester.swift`
+
+`swift/Tests/ServicesTests/Generated/ServicesMocks.swift` records a path and
+hash per scanned source, and one framework input changed. Regenerated with
+`scripts/generate-mocks.sh`: one input hash moves, and the generated bodies are
+unchanged — 17 types, 602 lines.
+
+Verified before the cut: `swift build`, `swift test` (27 tests) and
+`scripts/generate-mocks.sh --check`.
+
 ## [0.12.0] — 2026-10-04
 
 ### Changed — `FontFamilyToken` is an interface, and an app can declare its own families
